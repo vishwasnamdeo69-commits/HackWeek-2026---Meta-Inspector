@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MetaLens — Inspect Every File Beyond What You See</title>
+  <meta name="description" content="MetaLens is a premium, privacy-first metadata inspector for images and PDFs. Everything runs locally in your browser — nothing is ever uploaded." />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23818cf8'/%3E%3Ccircle cx='11' cy='11' r='6' fill='none' stroke='%230b0c10' stroke-width='2'/%3E%3Cline x1='15.5' y1='15.5' x2='20' y2='20' stroke='%230b0c10' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <a href="#uploadSection" class="skip-link">Skip to upload</a>
+
+  <!-- Ambient background -->
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-orb ambient-orb--a"></div>
+    <div class="ambient-orb ambient-orb--b"></div>
+    <div class="ambient-orb ambient-orb--c"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="wrap navbar__inner">
+      <div class="brand">
+        <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#818cf8"/>
+          <circle cx="14" cy="14" r="7" fill="none" stroke="#0b0c10" stroke-width="2.4"/>
+          <line x1="19.5" y1="19.5" x2="25" y2="25" stroke="#0b0c10" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+        <span class="brand__name">MetaLens</span>
+        <span class="brand__tag">v1.0</span>
+      </div>
+      <div class="nav__actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+        </button>
+        <a class="btn btn--secondary btn--sm" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.33 1.08 2.9.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.1.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.4 9.4 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.69 0 3.85-2.35 4.7-4.58 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero__inner">
+        <div class="eyebrow reveal">Runs 100% in your browser</div>
+        <h1 class="hero__headline reveal reveal--delay-1">Inspect Every File<br />Beyond What You See.</h1>
+        <p class="hero__sub reveal reveal--delay-2">
+          Drop in an image or PDF and MetaLens instantly surfaces its hidden metadata —
+          camera details, GPS coordinates, document properties, and more. Nothing ever
+          leaves your device.
+        </p>
+        <div class="hero__cta-row reveal reveal--delay-3">
+          <button class="btn btn--primary" id="heroUploadBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m0-13 5 5m-5-5-5 5"/><path d="M4 18v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            Upload a File
+          </button>
+          <a class="btn btn--secondary" href="#howItWorks">
+            How it works
+          </a>
+        </div>
+        <div class="hero__meta reveal reveal--delay-3">
+          <span>JPG · PNG · WEBP · PDF</span>
+          <span>No uploads, ever</span>
+          <span>Open source</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section class="upload-section" id="uploadSection">
+      <div class="wrap">
+        <div
+          class="upload-card observe-in"
+          id="uploadCard"
+          tabindex="0"
+          role="button"
+          aria-label="Upload a file by clicking or dragging it here"
+        >
+          <div class="scan-line" aria-hidden="true"></div>
+          <div class="upload-card__glow" aria-hidden="true"></div>
+          <div class="upload-card__icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v13m0-13 5 5m-5-5-5 5"/>
+              <path d="M4 18v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+            </svg>
+          </div>
+          <p class="upload-card__title">Drag &amp; drop a file, or click to browse</p>
+          <p class="upload-card__sub">Your file is processed entirely on this device</p>
+          <div class="upload-card__formats" aria-hidden="true">
+            <span class="chip">.jpg</span>
+            <span class="chip">.jpeg</span>
+            <span class="chip">.png</span>
+            <span class="chip">.webp</span>
+            <span class="chip">.pdf</span>
+          </div>
+          <span class="upload-card__filename hidden" id="uploadFilename"></span>
+          <input class="sr-only-input" type="file" id="fileInput" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" aria-hidden="true" tabindex="-1" />
+        </div>
+        <div class="upload-error" id="uploadError" role="alert" aria-live="assertive">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+          <span></span>
+        </div>
+        <div class="recents" id="recents" aria-label="Recently inspected files"></div>
+      </div>
+    </section>
+
+    <!-- Workspace: Preview + Metadata Dashboard -->
+    <section class="section section--tight hidden" id="workspace" aria-live="polite">
+      <div class="wrap">
+        <div class="panels">
+          <!-- Preview Panel -->
+          <div class="card card--elevated preview-panel">
+            <div class="preview-panel__header">
+              <span class="preview-panel__label" id="previewLabel">Preview</span>
+              <span class="pulse-indicator" title="Processed locally" aria-hidden="true"></span>
+            </div>
+            <div class="preview-stage" id="previewStage">
+              <div class="preview-empty">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-6 6"/></svg>
+                <p>Your file preview will appear here</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Basic info -->
+          <div class="card info-card">
+            <div class="preview-panel__header">
+              <span class="preview-panel__label">Quick Facts</span>
+            </div>
+            <div class="info-list" id="basicInfoList"></div>
+          </div>
+        </div>
+
+        <!-- Metadata Dashboard -->
+        <div class="hidden" id="dashboardWrap" style="margin-top: var(--space-6);">
+          <div class="dashboard-toolbar">
+            <label class="search-field">
+              <span class="sr-only">Search metadata fields</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+              <input type="search" id="searchInput" placeholder="Search metadata (e.g. ISO, GPS, size)…" />
+            </label>
+            <div class="toolbar-right">
+              <div class="view-toggle" role="group" aria-label="Switch dashboard view">
+                <button type="button" class="is-active" data-view="cards" aria-pressed="true">Cards</button>
+                <button type="button" data-view="json" aria-pressed="false">JSON</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard" id="dashboard"></div>
+          <div class="hidden" id="jsonView"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Export Actions -->
+    <section class="section section--tight export-section hidden" id="exportSection">
+      <div class="wrap">
+        <h2 class="fs-h2" style="font-size: var(--fs-h2);">Export or start over</h2>
+        <p style="color: var(--text-secondary); margin-top: var(--space-2);">Save the extracted metadata, or clear everything and inspect another file.</p>
+        <div class="export-actions">
+          <button class="btn btn--primary" id="downloadJsonBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m0 0-4-4m4 4 4-4"/><path d="M4 18v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            Download JSON
+          </button>
+          <button class="btn btn--secondary" id="copyAllBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            Copy All Metadata
+          </button>
+          <button class="btn btn--danger-ghost" id="resetBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4M3 4v5h5"/></svg>
+            Reset
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works (privacy explainer, anchors hero secondary CTA) -->
+    <section class="section section--tight" id="howItWorks">
+      <div class="wrap">
+        <div class="section__head observe-in">
+          <div class="eyebrow">Privacy by design</div>
+          <h2 style="font-size: var(--fs-h1);">Nothing you upload ever leaves this tab.</h2>
+        </div>
+        <div class="dashboard">
+          <div class="card meta-section observe-in" style="padding: var(--space-5);">
+            <div class="meta-section__title" style="margin-bottom: var(--space-3);">
+              <span class="meta-section__icon meta-section__icon--general">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
+              <span>Local-first processing</span>
+            </div>
+            <p style="color: var(--text-secondary); font-size: var(--fs-small);">Every read — File API, EXIF, PDF parsing — happens in your browser's memory. There's no server component and no network call for your file's contents.</p>
+          </div>
+          <div class="card meta-section observe-in" style="padding: var(--space-5);">
+            <div class="meta-section__title" style="margin-bottom: var(--space-3);">
+              <span class="meta-section__icon meta-section__icon--tech">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+              </span>
+              <span>Open, inspectable code</span>
+            </div>
+            <p style="color: var(--text-secondary); font-size: var(--fs-small);">The full source is plain HTML, CSS, and ES modules — open the GitHub repo and read exactly how each field is derived.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span>Built for HackWeek <span id="yearNow">2026</span> · MetaLens</span>
+      <div class="footer__links">
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#howItWorks">Privacy</a>
+        <a href="#uploadSection">Upload</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+    <span id="toastMessage">Done</span>
+  </div>
+
+  <!-- Vendor libraries (CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/exif-js/2.3.0/exif.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    if (typeof pdfjsLib !== 'undefined') {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+  </script>
+
+  <!-- App -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
